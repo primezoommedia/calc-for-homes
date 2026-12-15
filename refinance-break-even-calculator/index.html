@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refinance Break-Even Calculator</title>
+<meta name="description" content="How long until a refinance or remortgage pays for itself? Enter your old and new rate and costs to get monthly savings and your break-even point.">
+<link rel="canonical" href="https://calcforhomes.com/refinance-break-even-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc for Homes">
+<meta property="og:title" content="Refinance Break-Even Calculator">
+<meta property="og:description" content="How long until a refinance or remortgage pays for itself? Enter your old and new rate and costs to get monthly savings and your break-even point.">
+<meta property="og:url" content="https://calcforhomes.com/refinance-break-even-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>try{var t=localStorage.getItem('cfh-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body data-tool="refinance">
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a8a5f"/><path d="M10 25 24 12l14 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="25" width="14" height="12" rx="2" fill="#fff"/><rect x="21" y="29" width="6" height="4" rx="1" fill="#12284b"/></svg><span>Calc for Homes<small>Free Real Estate Calculators for Buyers, Investors & Agents</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Tools</a><a href="/mortgage-calculator/">Mortgage</a>
+<a href="/blog/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark</button>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Refinance Break-Even Calculator</nav>
+<h1>Refinance Break-Even Calculator</h1>
+<p class="lede">Paying fees to cut your rate? Find your monthly saving and the exact month a refinance or remortgage starts paying you back.</p>
+</div>
+<form class="calc" id="calc-form" novalidate>
+<div class="calc-top"><h2>Refinance break-even calculator</h2><label class="currency">Currency <select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AED">AED</option><option value="PKR">Rs PKR</option><option value="INR">₹ INR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select></label></div>
+
+
+<div class="fields">
+<div class="field"><label for="f-balance">Loan balance remaining</label><div class="input-wrap"><input type="number" id="f-balance" value="280000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-current-rate">Current interest rate</label><div class="input-wrap"><input type="number" id="f-current-rate" value="7" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-remaining">Years left on current loan</label><div class="input-wrap"><input type="number" id="f-remaining" value="25" step="any" min="0" inputmode="decimal"><span class="unit">yrs</span></div></div>
+<div class="field"><label for="f-current-payment">Current monthly payment (optional)</label><div class="input-wrap"><input type="number" id="f-current-payment" value="0" step="any" min="0" inputmode="decimal"></div><div class="hint">Leave 0 and we calculate it from rate and years left.</div></div>
+<div class="field"><label for="f-new-rate">New interest rate</label><div class="input-wrap"><input type="number" id="f-new-rate" value="5.75" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-new-term">New loan term</label><div class="input-wrap"><input type="number" id="f-new-term" value="25" step="any" min="0" inputmode="decimal"><span class="unit">yrs</span></div></div>
+<div class="field"><label for="f-costs">Refinance / remortgage costs & fees</label><div class="input-wrap"><input type="number" id="f-costs" value="6000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-penalty">Early-repayment penalty (optional)</label><div class="input-wrap"><input type="number" id="f-penalty" value="0" step="any" min="0" inputmode="decimal"></div><div class="hint">Only if your current lender charges one.</div></div>
+<div class="field"><label for="f-years-keep">Years you will keep the new loan</label><div class="input-wrap"><input type="number" id="f-years-keep" value="7" step="any" min="0" inputmode="decimal"><span class="unit">yrs</span></div></div>
+</div>
+<div class="results"><h3>Your results</h3><div class="result-grid">
+<div class="result main"><div class="label">Break-even point</div><div class="value" id="r-breakeven">—</div></div><div class="result main"><div class="label">Monthly saving</div><div class="value" id="r-saving">—</div></div><div class="result"><div class="label">Total saving after costs</div><div class="value" id="r-total-saving">—</div></div>
+<div class="result"><div class="label">Current payment</div><div class="value" id="r-current">—</div></div><div class="result"><div class="label">New payment</div><div class="value" id="r-new">—</div></div><div class="result"><div class="label">Total costs to switch</div><div class="value" id="r-costs">—</div></div>
+</div><p class="verdict" id="verdict"></p>
+<p class="note">Costs are treated as paid upfront, not added to the loan. If you roll costs into the new loan, your balance and payment will be higher.</p></div>
+</form>
+
+<section><h2>The refinance break-even formula</h2>
+<div class="formula">Break-even months = Total switching costs ÷ Monthly saving</div>
+<p>Refinancing — called remortgaging in the UK and Australia — means paying fees now to get a lower rate. The break-even point is the month where your monthly savings have repaid those fees. Stay longer than that and you are ahead; move or repay sooner and the switch loses money.</p>
+<h3>Worked example</h3>
+<p>Switching costs of 6,000 with a monthly saving of 200 break even in 6,000 ÷ 200 = <strong>30 months</strong>. Keep the new loan seven years and the total saving is 200 × 84 − 6,000 = 10,800. Always compare loans over the same remaining term — stretching the term lowers the payment but can raise total interest.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How much rate drop makes refinancing worth it?</summary><p>There is no fixed rule. What matters is whether your monthly saving repays the switching costs before you move or repay. This calculator gives that break-even month directly.</p></details>
+<details><summary>Is remortgage the same as refinance?</summary><p>Yes. Remortgage is the UK and Australian term; refinance is used in the USA and elsewhere. The maths is identical.</p></details>
+<details><summary>What costs should I include?</summary><p>Lender fees, valuation, legal or closing costs, and any early-repayment penalty on your current loan. Enter them all — small fees change the break-even point.</p></details>
+<details><summary>Should I extend the loan term when refinancing?</summary><p>A longer term lowers the payment but usually increases total interest. Compare using the same years left first, then decide if a longer term still suits you.</p></details></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much rate drop makes refinancing worth it?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed rule. What matters is whether your monthly saving repays the switching costs before you move or repay. This calculator gives that break-even month directly."}}, {"@type": "Question", "name": "Is remortgage the same as refinance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Remortgage is the UK and Australian term; refinance is used in the USA and elsewhere. The maths is identical."}}, {"@type": "Question", "name": "What costs should I include?", "acceptedAnswer": {"@type": "Answer", "text": "Lender fees, valuation, legal or closing costs, and any early-repayment penalty on your current loan. Enter them all \u2014 small fees change the break-even point."}}, {"@type": "Question", "name": "Should I extend the loan term when refinancing?", "acceptedAnswer": {"@type": "Answer", "text": "A longer term lowers the payment but usually increases total interest. Compare using the same years left first, then decide if a longer term still suits you."}}]}</script>
+<section><h2>Related calculators</h2><div class="related"><div class="card"><div class="icon" aria-hidden="true">🏠</div><h3><a href="/mortgage-calculator/">Mortgage Calculator</a></h3><p>Your monthly home loan payment, with optional tax, insurance and biweekly payment options.</p><a class="go" href="/mortgage-calculator/">Use calculator →</a></div><div class="card"><div class="icon" aria-hidden="true">⏩</div><h3><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></h3><p>How extra payments and overpayments move your mortgage-free date and cut your interest bill.</p><a class="go" href="/mortgage-payoff-calculator/">Use calculator →</a></div></div><p>Read next: <a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Calc for Homes</h3><p>Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free calculators with instant results — no sign-up, no personal data, works in any currency.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/cap-rate-calculator/">Cap Rate & Rental Yield Calculator</a></li>
+<li><a href="/rental-property-calculator/">Rental Property Calculator</a></li>
+<li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+<li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li>
+<li><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></li>
+<li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+<li><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/">All guides</a></li>
+<li><a href="/blog/what-is-a-good-cap-rate/">What is a good cap rate?</a></li>
+<li><a href="/blog/rent-vs-buy-the-5-year-rule-explained/">Rent vs buy: the 5-year rule</a></li>
+<li><a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+</div>
+<div class="legal">© 2026 Calc for Homes. Calculators give estimates for education only and are not financial, tax or legal advice. Rates, taxes and rules vary by country and city — always check your local figures.</div>
+</div></footer>
+<script src="/assets/js/calculators.js" defer></script>
+</body>
+</html>
