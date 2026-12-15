@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payoff Calculator – Extra Payments</title>
+<meta name="description" content="See how extra mortgage payments, lump-sum overpayments or biweekly payments change your payoff date and total interest, with a full amortisation schedule.">
+<link rel="canonical" href="https://calcforhomes.com/mortgage-payoff-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc for Homes">
+<meta property="og:title" content="Mortgage Payoff Calculator – Extra Payments">
+<meta property="og:description" content="See how extra mortgage payments, lump-sum overpayments or biweekly payments change your payoff date and total interest, with a full amortisation schedule.">
+<meta property="og:url" content="https://calcforhomes.com/mortgage-payoff-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>try{var t=localStorage.getItem('cfh-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body data-tool="payoff">
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a8a5f"/><path d="M10 25 24 12l14 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="25" width="14" height="12" rx="2" fill="#fff"/><rect x="21" y="29" width="6" height="4" rx="1" fill="#12284b"/></svg><span>Calc for Homes<small>Free Real Estate Calculators for Buyers, Investors & Agents</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Tools</a><a href="/mortgage-calculator/">Mortgage</a>
+<a href="/blog/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark</button>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Mortgage Payoff Calculator</nav>
+<h1>Mortgage Payoff Calculator</h1>
+<p class="lede">See how extra monthly payments, a lump-sum overpayment or biweekly payments move your mortgage-free date — with a full amortisation schedule.</p>
+</div>
+<form class="calc" id="calc-form" novalidate>
+<div class="calc-top"><h2>Mortgage payoff calculator</h2><label class="currency">Currency <select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AED">AED</option><option value="PKR">Rs PKR</option><option value="INR">₹ INR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select></label></div>
+
+
+<div class="fields">
+<div class="field"><label for="f-loan">Loan amount remaining</label><div class="input-wrap"><input type="number" id="f-loan" value="300000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-rate">Interest rate</label><div class="input-wrap"><input type="number" id="f-rate" value="6" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-term">Remaining term</label><div class="input-wrap"><input type="number" id="f-term" value="30" step="any" min="0" inputmode="decimal"><span class="unit">yrs</span></div></div>
+<div class="field"><label for="f-extra">Extra payment each month</label><div class="input-wrap"><input type="number" id="f-extra" value="200" step="any" min="0" inputmode="decimal"></div><div class="hint">Overpayment in UK terms.</div></div>
+<div class="field"><label for="f-lump">One-time lump sum</label><div class="input-wrap"><input type="number" id="f-lump" value="10000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-lump-month">Lump sum paid in month</label><div class="input-wrap"><input type="number" id="f-lump-month" value="12" step="any" min="0" inputmode="decimal"></div><div class="hint">Month 12 = end of the first year.</div></div>
+<div class="field"><label for="f-compounding">Interest compounding</label><select id="f-compounding" style="width:100%"><option value="12">Monthly (most countries)</option><option value="2">Semi-annual (Canada)</option></select></div>
+<div class="field"><label class="check" for="f-biweekly"><input type="checkbox" id="f-biweekly"><span>Biweekly payments<small>Half the monthly payment every two weeks.</small></span></label></div>
+</div>
+<div class="results"><h3>Your results</h3><div class="result-grid">
+<div class="result main"><div class="label">Mortgage-free date</div><div class="value" id="r-payoff-date">—</div></div><div class="result main"><div class="label">Interest saved</div><div class="value" id="r-interest-saved">—</div></div><div class="result"><div class="label">Time saved</div><div class="value" id="r-time-saved">—</div></div>
+<div class="result"><div class="label">Regular monthly payment</div><div class="value" id="r-payment">—</div></div><div class="result"><div class="label">Time to pay off</div><div class="value" id="r-time">—</div></div><div class="result"><div class="label">Total interest</div><div class="value" id="r-interest">—</div></div>
+</div><p class="verdict" id="verdict"></p></div>
+<h3>Amortisation schedule (yearly summary)</h3>
+<div class="table-scroll"><table><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr></thead>
+<tbody id="schedule-yearly"></tbody></table></div>
+<details><summary>Show full monthly amortization schedule</summary>
+<div class="table-scroll"><table><thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+<tbody id="schedule-monthly"></tbody></table></div></details>
+</form>
+
+<section><h2>How extra payments shorten your mortgage</h2>
+<div class="formula">Every extra payment goes straight to principal, so next month's interest is charged on a smaller balance.</div>
+<p>That is why small overpayments have a big effect over time. The calculator simulates your loan month by month — regular payment, extra monthly amount, a one-time lump sum and biweekly payments — and compares it with making no extra payments at all.</p>
+<h3>Worked example</h3>
+<p>A 300,000 loan at 6% over 30 years costs about 1,799 a month and roughly 347,500 in total interest. Add 200 extra a month and a 10,000 lump sum in month 12, and the loan ends years earlier with tens of thousands less interest. Try your own numbers above — the schedule updates instantly.</p>
+<p>Check your lender's overpayment rules first: some loans limit extra payments each year or charge an early-repayment fee.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is an overpayment?</summary><p>Overpayment is the UK term for paying extra on top of your regular mortgage payment. It works the same way everywhere: the extra reduces your balance, so less interest builds up.</p></details>
+<details><summary>Do biweekly payments really help?</summary><p>Yes. Paying half the monthly amount every two weeks adds up to one extra full payment each year, applied to principal, which shortens the loan and cuts interest.</p></details>
+<details><summary>When should I make a lump-sum payment?</summary><p>Earlier is better, because the saved interest compounds for longer. Enter the month you plan to pay it and compare the interest saved.</p></details>
+<details><summary>Can I overpay any amount?</summary><p>It depends on your loan. Many lenders allow a set percentage each year without a fee, while fixed-rate loans may charge early-repayment penalties. Check your terms before overpaying.</p></details></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an overpayment?", "acceptedAnswer": {"@type": "Answer", "text": "Overpayment is the UK term for paying extra on top of your regular mortgage payment. It works the same way everywhere: the extra reduces your balance, so less interest builds up."}}, {"@type": "Question", "name": "Do biweekly payments really help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paying half the monthly amount every two weeks adds up to one extra full payment each year, applied to principal, which shortens the loan and cuts interest."}}, {"@type": "Question", "name": "When should I make a lump-sum payment?", "acceptedAnswer": {"@type": "Answer", "text": "Earlier is better, because the saved interest compounds for longer. Enter the month you plan to pay it and compare the interest saved."}}, {"@type": "Question", "name": "Can I overpay any amount?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your loan. Many lenders allow a set percentage each year without a fee, while fixed-rate loans may charge early-repayment penalties. Check your terms before overpaying."}}]}</script>
+<section><h2>Related calculators</h2><div class="related"><div class="card"><div class="icon" aria-hidden="true">🏠</div><h3><a href="/mortgage-calculator/">Mortgage Calculator</a></h3><p>Your monthly home loan payment, with optional tax, insurance and biweekly payment options.</p><a class="go" href="/mortgage-calculator/">Use calculator →</a></div><div class="card"><div class="icon" aria-hidden="true">🔁</div><h3><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></h3><p>Monthly savings and the exact break-even point when you refinance or remortgage to a lower rate.</p><a class="go" href="/refinance-break-even-calculator/">Use calculator →</a></div></div><p>Read next: <a href="/blog/how-extra-mortgage-payments-save-you-money/">How extra mortgage payments save you money</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Calc for Homes</h3><p>Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free calculators with instant results — no sign-up, no personal data, works in any currency.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/cap-rate-calculator/">Cap Rate & Rental Yield Calculator</a></li>
+<li><a href="/rental-property-calculator/">Rental Property Calculator</a></li>
+<li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+<li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li>
+<li><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></li>
+<li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+<li><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/">All guides</a></li>
+<li><a href="/blog/what-is-a-good-cap-rate/">What is a good cap rate?</a></li>
+<li><a href="/blog/rent-vs-buy-the-5-year-rule-explained/">Rent vs buy: the 5-year rule</a></li>
+<li><a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+</div>
+<div class="legal">© 2026 Calc for Homes. Calculators give estimates for education only and are not financial, tax or legal advice. Rates, taxes and rules vary by country and city — always check your local figures.</div>
+</div></footer>
+<script src="/assets/js/calculators.js" defer></script>
+</body>
+</html>
