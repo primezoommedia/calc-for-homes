@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator – Monthly Home Loan Payment</title>
+<meta name="description" content="Free mortgage calculator for your monthly home loan payment, with optional property tax, insurance and HOA fields and a biweekly payment option.">
+<link rel="canonical" href="https://calcforhomes.com/mortgage-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc for Homes">
+<meta property="og:title" content="Mortgage Calculator – Monthly Home Loan Payment">
+<meta property="og:description" content="Free mortgage calculator for your monthly home loan payment, with optional property tax, insurance and HOA fields and a biweekly payment option.">
+<meta property="og:url" content="https://calcforhomes.com/mortgage-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>try{var t=localStorage.getItem('cfh-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body data-tool="mortgage">
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a8a5f"/><path d="M10 25 24 12l14 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="25" width="14" height="12" rx="2" fill="#fff"/><rect x="21" y="29" width="6" height="4" rx="1" fill="#12284b"/></svg><span>Calc for Homes<small>Free Real Estate Calculators for Buyers, Investors & Agents</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Tools</a><a href="/mortgage-calculator/">Mortgage</a>
+<a href="/blog/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark</button>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Mortgage Calculator</nav>
+<h1>Mortgage Calculator</h1>
+<p class="lede">Work out your monthly home loan payment in seconds. Tax, insurance and building-fee fields are optional, so it works in any country and currency.</p>
+</div>
+<form class="calc" id="calc-form" novalidate>
+<div class="calc-top"><h2>Mortgage calculator</h2><label class="currency">Currency <select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AED">AED</option><option value="PKR">Rs PKR</option><option value="INR">₹ INR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select></label></div>
+
+
+<div class="fields">
+<div class="field"><label for="f-price">Home price</label><div class="input-wrap"><input type="number" id="f-price" value="400000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-down">Down payment / deposit</label><div class="input-wrap"><input type="number" id="f-down" value="20" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-rate">Interest rate</label><div class="input-wrap"><input type="number" id="f-rate" value="6" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-term">Loan term</label><div class="input-wrap"><input type="number" id="f-term" value="30" step="any" min="0" inputmode="decimal"><span class="unit">yrs</span></div></div>
+<div class="field"><label for="f-tax">Property tax (per year, optional)</label><div class="input-wrap"><input type="number" id="f-tax" value="0" step="any" min="0" inputmode="decimal"></div><div class="hint">Only if you pay it with your mortgage.</div></div>
+<div class="field"><label for="f-insurance">Home insurance (per year, optional)</label><div class="input-wrap"><input type="number" id="f-insurance" value="0" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-hoa">HOA / building fee (per month, optional)</label><div class="input-wrap"><input type="number" id="f-hoa" value="0" step="any" min="0" inputmode="decimal"></div><div class="hint">Only if applicable in your country.</div></div>
+<div class="field"><label for="f-compounding">Interest compounding</label><select id="f-compounding" style="width:100%"><option value="12">Monthly (most countries)</option><option value="2">Semi-annual (Canada)</option></select></div>
+<div class="field"><label class="check" for="f-biweekly"><input type="checkbox" id="f-biweekly"><span>Biweekly payments<small>Pay half the monthly amount every two weeks — one extra payment a year.</small></span></label></div>
+</div>
+<div class="results"><h3>Your results</h3><div class="result-grid">
+<div class="result main"><div class="label">Total monthly payment</div><div class="value" id="r-total">—</div></div><div class="result"><div class="label">Principal & interest</div><div class="value" id="r-pi">—</div></div><div class="result"><div class="label">Tax, insurance & fees / month</div><div class="value" id="r-extras">—</div></div>
+<div class="result"><div class="label">Loan amount</div><div class="value" id="r-loan">—</div></div><div class="result"><div class="label">Down payment</div><div class="value" id="r-down">—</div></div><div class="result"><div class="label">Total interest over loan</div><div class="value" id="r-interest">—</div></div>
+<div class="result"><div class="label">Biweekly payment</div><div class="value" id="r-biweekly">—</div></div>
+</div><p class="verdict" id="verdict"></p></div>
+</form>
+
+<section><h2>How a mortgage payment is calculated</h2>
+<div class="formula">Monthly payment = Loan × r ÷ (1 − (1 + r)<sup>−n</sup>), where r is the monthly rate and n the number of payments</div>
+<p>This is the standard amortisation (amortization) formula used for home loans worldwide. Each payment covers that month's interest first, and the rest reduces the balance. Early payments are mostly interest; later payments are mostly principal.</p>
+<h3>Worked example</h3>
+<p>A 400,000 home with 20% down means a 320,000 loan. At 6% over 30 years, principal and interest is about 1,919 a month. Add property tax, insurance or building fees above only if they apply where you live — they are optional and start at zero.</p>
+<p>Paying extra each month? See your mortgage-free date with the <a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a>. Thinking of switching to a lower rate? Try the <a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a>.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Does this mortgage calculator include taxes and insurance?</summary><p>Only if you enter them. The tax, insurance and HOA fields are optional and default to zero, because they are handled differently in each country.</p></details>
+<details><summary>What are biweekly payments?</summary><p>You pay half the monthly amount every two weeks. Over a year that is 26 half-payments — equal to 13 monthly payments — so you make one extra payment a year and clear the loan sooner.</p></details>
+<details><summary>Why is there a compounding option?</summary><p>Most countries compound mortgage interest monthly. Canada compounds semi-annually, which changes the payment slightly. Choose semi-annual if your home loan is Canadian.</p></details>
+<details><summary>Is a 30-year term required?</summary><p>No. Enter any term — 15, 20, 25, 30 years or anything else. A shorter term means a higher payment but much less total interest.</p></details></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this mortgage calculator include taxes and insurance?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you enter them. The tax, insurance and HOA fields are optional and default to zero, because they are handled differently in each country."}}, {"@type": "Question", "name": "What are biweekly payments?", "acceptedAnswer": {"@type": "Answer", "text": "You pay half the monthly amount every two weeks. Over a year that is 26 half-payments \u2014 equal to 13 monthly payments \u2014 so you make one extra payment a year and clear the loan sooner."}}, {"@type": "Question", "name": "Why is there a compounding option?", "acceptedAnswer": {"@type": "Answer", "text": "Most countries compound mortgage interest monthly. Canada compounds semi-annually, which changes the payment slightly. Choose semi-annual if your home loan is Canadian."}}, {"@type": "Question", "name": "Is a 30-year term required?", "acceptedAnswer": {"@type": "Answer", "text": "No. Enter any term \u2014 15, 20, 25, 30 years or anything else. A shorter term means a higher payment but much less total interest."}}]}</script>
+<section><h2>Related calculators</h2><div class="related"><div class="card"><div class="icon" aria-hidden="true">⏩</div><h3><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></h3><p>How extra payments and overpayments move your mortgage-free date and cut your interest bill.</p><a class="go" href="/mortgage-payoff-calculator/">Use calculator →</a></div><div class="card"><div class="icon" aria-hidden="true">⚖️</div><h3><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></h3><p>Compare the true cost of renting vs buying and find the year buying starts to win.</p><a class="go" href="/rent-vs-buy-calculator/">Use calculator →</a></div></div><p>Read next: <a href="/blog/how-extra-mortgage-payments-save-you-money/">How extra mortgage payments save you money</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Calc for Homes</h3><p>Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free calculators with instant results — no sign-up, no personal data, works in any currency.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/cap-rate-calculator/">Cap Rate & Rental Yield Calculator</a></li>
+<li><a href="/rental-property-calculator/">Rental Property Calculator</a></li>
+<li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+<li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li>
+<li><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></li>
+<li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+<li><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/">All guides</a></li>
+<li><a href="/blog/what-is-a-good-cap-rate/">What is a good cap rate?</a></li>
+<li><a href="/blog/rent-vs-buy-the-5-year-rule-explained/">Rent vs buy: the 5-year rule</a></li>
+<li><a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+</div>
+<div class="legal">© 2026 Calc for Homes. Calculators give estimates for education only and are not financial, tax or legal advice. Rates, taxes and rules vary by country and city — always check your local figures.</div>
+</div></footer>
+<script src="/assets/js/calculators.js" defer></script>
+</body>
+</html>
