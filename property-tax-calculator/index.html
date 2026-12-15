@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Tax Calculator – Annual &amp; Capital Gains</title>
+<meta name="description" content="Estimate annual property tax or capital gains tax on a property sale. Editable rates for any city or country — no sign-up, instant results.">
+<link rel="canonical" href="https://calcforhomes.com/property-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc for Homes">
+<meta property="og:title" content="Property Tax Calculator – Annual &amp; Capital Gains">
+<meta property="og:description" content="Estimate annual property tax or capital gains tax on a property sale. Editable rates for any city or country — no sign-up, instant results.">
+<meta property="og:url" content="https://calcforhomes.com/property-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>try{var t=localStorage.getItem('cfh-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body data-tool="property-tax">
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a8a5f"/><path d="M10 25 24 12l14 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="25" width="14" height="12" rx="2" fill="#fff"/><rect x="21" y="29" width="6" height="4" rx="1" fill="#12284b"/></svg><span>Calc for Homes<small>Free Real Estate Calculators for Buyers, Investors & Agents</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Tools</a><a href="/mortgage-calculator/">Mortgage</a>
+<a href="/blog/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark</button>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Property Tax Calculator</nav>
+<h1>Property Tax Calculator</h1>
+<p class="lede">Two tax tools in one: estimate annual property tax, or capital gains tax when you sell. Rates are fully editable for any city or country.</p>
+</div>
+<form class="calc" id="calc-form" novalidate>
+<div class="calc-top"><h2>Property tax calculator</h2><label class="currency">Currency <select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AED">AED</option><option value="PKR">Rs PKR</option><option value="INR">₹ INR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select></label></div>
+<div class="tabs" role="tablist"><button type="button" data-mode="annual" aria-selected="true">Annual property tax</button><button type="button" data-mode="gains" aria-selected="false">Capital gains tax on sale</button></div>
+
+<div data-mode-panel="annual"><div class="fields">
+<div class="field"><label for="f-value">Home value</label><div class="input-wrap"><input type="number" id="f-value" value="400000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-assessed">Assessed value</label><div class="input-wrap"><input type="number" id="f-assessed" value="100" step="any" min="0" inputmode="decimal"><span class="unit">% of value</span></div><div class="hint">Some areas tax only part of the value.</div></div>
+<div class="field"><label for="f-exemption">Exemption / allowance</label><div class="input-wrap"><input type="number" id="f-exemption" value="0" step="any" min="0" inputmode="decimal"></div><div class="hint">Amount subtracted before tax, if your area gives one.</div></div>
+<div class="field"><label for="f-rate">Property tax rate</label><div class="input-wrap"><input type="number" id="f-rate" value="1.1" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div><div class="hint">Your city or country rate — editable.</div></div>
+</div>
+<div class="results"><h3>Annual property tax</h3><div class="result-grid">
+<div class="result main"><div class="label">Property tax / year</div><div class="value" id="r-yearly">—</div></div><div class="result"><div class="label">Property tax / month</div><div class="value" id="r-monthly">—</div></div><div class="result"><div class="label">Taxable assessed value</div><div class="value" id="r-assessed">—</div></div><div class="result"><div class="label">Effective rate on home value</div><div class="value" id="r-effective">—</div></div>
+</div></div></div>
+<div data-mode-panel="gains" style="display:none"><div class="fields">
+<div class="field"><label for="g-purchase">Purchase price</label><div class="input-wrap"><input type="number" id="g-purchase" value="250000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="g-selling">Selling price</label><div class="input-wrap"><input type="number" id="g-selling" value="400000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="g-buying-costs">Buying costs paid</label><div class="input-wrap"><input type="number" id="g-buying-costs" value="5000" step="any" min="0" inputmode="decimal"></div><div class="hint">Legal, stamp duty, registration.</div></div>
+<div class="field"><label for="g-selling-costs">Selling costs</label><div class="input-wrap"><input type="number" id="g-selling-costs" value="24000" step="any" min="0" inputmode="decimal"></div><div class="hint">Agent commission and fees.</div></div>
+<div class="field"><label for="g-improvements">Improvements cost</label><div class="input-wrap"><input type="number" id="g-improvements" value="20000" step="any" min="0" inputmode="decimal"></div><div class="hint">Major renovations, not repairs.</div></div>
+<div class="field"><label for="g-rate">Capital gains tax rate</label><div class="input-wrap"><input type="number" id="g-rate" value="15" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div><div class="hint">Your rate — depends on country, income and years owned.</div></div>
+</div>
+<div class="results"><h3>Capital gains tax on sale</h3><div class="result-grid">
+<div class="result main"><div class="label">Capital gains tax</div><div class="value" id="r-gains-tax">—</div></div><div class="result"><div class="label">Taxable gain</div><div class="value" id="r-gain">—</div></div><div class="result"><div class="label">Net proceeds after tax</div><div class="value" id="r-net-proceeds">—</div></div>
+</div></div></div>
+<p class="verdict" id="verdict"></p>
+<p class="note">Tax rates and rules vary by city and country, and no country's bands are hard-coded here. Enter your local rate. This is an estimate for planning, not tax advice.</p>
+</form>
+
+<section><h2>How property tax is calculated</h2>
+<div class="formula">Annual property tax = (Home value × Assessed % − Exemption) × Tax rate</div>
+<p>Most areas tax a percentage of your home's assessed value. Some assess at full market value, others at a fraction, and some give an exemption that reduces the taxable amount. Because every city and country sets its own rate, this calculator lets you enter yours instead of guessing.</p>
+<h3>Worked examples</h3>
+<p><strong>Annual tax:</strong> a 400,000 home assessed at 100% with a 1.1% rate pays 400,000 × 1.1% = <strong>4,400 a year</strong>, or about 367 a month.</p>
+<p><strong>Capital gains:</strong> buy for 250,000, sell for 400,000, with 5,000 buying costs, 24,000 selling costs and 20,000 of improvements. The gain is 400,000 − 24,000 − 250,000 − 5,000 − 20,000 = 101,000. At a 15% rate, tax is <strong>15,150</strong> and net proceeds are 360,850 before any loan payoff.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Why is the tax rate editable?</summary><p>Property tax rates are set locally and differ widely between cities and countries. Entering your own rate gives a far better estimate than any built-in average.</p></details>
+<details><summary>What is assessed value?</summary><p>It is the value your local authority uses for tax. It may equal market value or a percentage of it. If you do not know, leave it at 100%.</p></details>
+<details><summary>How is capital gains tax on property worked out?</summary><p>Selling price minus selling costs, purchase price, buying costs and major improvements gives the gain. Tax is charged on that gain at your applicable rate, which depends on your country, income and how long you owned the property.</p></details>
+<details><summary>Is this tax advice?</summary><p>No. It is a planning estimate using rates you enter. For a real sale or tax bill, check your local authority or a qualified tax adviser.</p></details></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the tax rate editable?", "acceptedAnswer": {"@type": "Answer", "text": "Property tax rates are set locally and differ widely between cities and countries. Entering your own rate gives a far better estimate than any built-in average."}}, {"@type": "Question", "name": "What is assessed value?", "acceptedAnswer": {"@type": "Answer", "text": "It is the value your local authority uses for tax. It may equal market value or a percentage of it. If you do not know, leave it at 100%."}}, {"@type": "Question", "name": "How is capital gains tax on property worked out?", "acceptedAnswer": {"@type": "Answer", "text": "Selling price minus selling costs, purchase price, buying costs and major improvements gives the gain. Tax is charged on that gain at your applicable rate, which depends on your country, income and how long you owned the property."}}, {"@type": "Question", "name": "Is this tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a planning estimate using rates you enter. For a real sale or tax bill, check your local authority or a qualified tax adviser."}}]}</script>
+<section><h2>Related calculators</h2><div class="related"><div class="card"><div class="icon" aria-hidden="true">🤝</div><h3><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></h3><p>Total commission, buyer/seller side split, agent net after broker split, and seller net.</p><a class="go" href="/real-estate-commission-calculator/">Use calculator →</a></div><div class="card"><div class="icon" aria-hidden="true">🏘️</div><h3><a href="/rental-property-calculator/">Rental Property Calculator</a></h3><p>Monthly cash flow, cash-on-cash return, cap rate and break-even rent for a buy-to-let or rental home.</p><a class="go" href="/rental-property-calculator/">Use calculator →</a></div></div><p>Read next: <a href="/blog/how-property-tax-is-calculated/">How property tax is calculated</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Calc for Homes</h3><p>Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free calculators with instant results — no sign-up, no personal data, works in any currency.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/cap-rate-calculator/">Cap Rate & Rental Yield Calculator</a></li>
+<li><a href="/rental-property-calculator/">Rental Property Calculator</a></li>
+<li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+<li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li>
+<li><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></li>
+<li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+<li><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/">All guides</a></li>
+<li><a href="/blog/what-is-a-good-cap-rate/">What is a good cap rate?</a></li>
+<li><a href="/blog/rent-vs-buy-the-5-year-rule-explained/">Rent vs buy: the 5-year rule</a></li>
+<li><a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+</div>
+<div class="legal">© 2026 Calc for Homes. Calculators give estimates for education only and are not financial, tax or legal advice. Rates, taxes and rules vary by country and city — always check your local figures.</div>
+</div></footer>
+<script src="/assets/js/calculators.js" defer></script>
+</body>
+</html>
