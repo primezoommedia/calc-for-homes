@@ -1,0 +1,28 @@
+# Calc for Homes
+
+> Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free, worldwide real estate calculators with instant results, editable local rates and any currency. No sign-up; calculations run in the browser.
+
+## Calculators
+- Cap Rate & Rental Yield Calculator: https://calcforhomes.com/cap-rate-calculator/ — Work out NOI, cap rate and gross/net rental yield for any rental property, anywhere in the world.
+- Rental Property Calculator: https://calcforhomes.com/rental-property-calculator/ — Monthly cash flow, cash-on-cash return, cap rate and break-even rent for a buy-to-let or rental home.
+- Mortgage Calculator: https://calcforhomes.com/mortgage-calculator/ — Your monthly home loan payment, with optional tax, insurance and biweekly payment options.
+- Mortgage Payoff Calculator: https://calcforhomes.com/mortgage-payoff-calculator/ — How extra payments and overpayments move your mortgage-free date and cut your interest bill.
+- Rent vs Buy Calculator: https://calcforhomes.com/rent-vs-buy-calculator/ — Compare the true cost of renting vs buying and find the year buying starts to win.
+- Refinance Break-Even Calculator: https://calcforhomes.com/refinance-break-even-calculator/ — Monthly savings and the exact break-even point when you refinance or remortgage to a lower rate.
+- Property Tax Calculator: https://calcforhomes.com/property-tax-calculator/ — Annual property tax and capital gains tax on a sale, with editable rates for any country.
+- Real Estate Commission Calculator: https://calcforhomes.com/real-estate-commission-calculator/ — Total commission, buyer/seller side split, agent net after broker split, and seller net.
+
+## Guides
+- What Is a Good Cap Rate for Rental Property?: https://calcforhomes.com/blog/what-is-a-good-cap-rate/
+- How Much Commission Do Real Estate Agents Charge?: https://calcforhomes.com/blog/how-much-commission-do-real-estate-agents-charge/
+- How Extra Mortgage Payments Save You Money: https://calcforhomes.com/blog/how-extra-mortgage-payments-save-you-money/
+- Rent vs Buy: The 5-Year Rule Explained: https://calcforhomes.com/blog/rent-vs-buy-the-5-year-rule-explained/
+- How to Analyse a Rental Property in 10 Minutes: https://calcforhomes.com/blog/how-to-analyse-a-rental-property/
+- Refinance Break-Even Explained in Plain English: https://calcforhomes.com/blog/refinance-break-even-explained/
+- How Property Tax Is Calculated (With Examples): https://calcforhomes.com/blog/how-property-tax-is-calculated/
+
+## About
+- About: https://calcforhomes.com/about/
+- Contact: https://calcforhomes.com/contact/
+- Privacy Policy: https://calcforhomes.com/privacy-policy/
+- Terms: https://calcforhomes.com/terms/
