@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Commission Calculator</title>
+<meta name="description" content="Free real estate commission calculator with agent split mode: total commission, each side&#x27;s share, agent net after broker split and seller net.">
+<link rel="canonical" href="https://calcforhomes.com/real-estate-commission-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calc for Homes">
+<meta property="og:title" content="Real Estate Commission Calculator">
+<meta property="og:description" content="Free real estate commission calculator with agent split mode: total commission, each side&#x27;s share, agent net after broker split and seller net.">
+<meta property="og:url" content="https://calcforhomes.com/real-estate-commission-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>try{var t=localStorage.getItem('cfh-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body data-tool="commission">
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0a8a5f"/><path d="M10 25 24 12l14 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="25" width="14" height="12" rx="2" fill="#fff"/><rect x="21" y="29" width="6" height="4" rx="1" fill="#12284b"/></svg><span>Calc for Homes<small>Free Real Estate Calculators for Buyers, Investors & Agents</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Tools</a><a href="/mortgage-calculator/">Mortgage</a>
+<a href="/blog/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">☾ Dark</button>
+</nav></div></header>
+<main class="wrap">
+<div class="page-head">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Real Estate Commission Calculator</nav>
+<h1>Real Estate Commission Calculator</h1>
+<p class="lede">Work out total commission, each side's share, agent net after broker split and seller net — with editable rates for any country.</p>
+</div>
+<form class="calc" id="calc-form" novalidate>
+<div class="calc-top"><h2>Real estate commission calculator</h2><label class="currency">Currency <select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AED">AED</option><option value="PKR">Rs PKR</option><option value="INR">₹ INR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select></label></div>
+<div class="tabs" role="tablist"><button type="button" data-mode="seller" aria-selected="true">Seller view</button><button type="button" data-mode="agent" aria-selected="false">Agent split view</button></div>
+
+<div class="fields">
+<div class="field"><label for="f-price">Sale price</label><div class="input-wrap"><input type="number" id="f-price" value="500000" step="any" min="0" inputmode="decimal"></div></div>
+<div class="field"><label for="f-rate">Total commission</label><div class="input-wrap"><input type="number" id="f-rate" value="5" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div><div class="hint">Editable — rates differ by country and deal.</div></div>
+<div class="field"><label for="f-seller-share">Listing (seller) agent share of commission</label><div class="input-wrap"><input type="number" id="f-seller-share" value="50" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div><div class="hint">The rest goes to the buyer's agent.</div></div>
+<div class="field"><label for="f-your-side">Agent split mode: your side</label><select id="f-your-side" style="width:100%"><option value="seller">Listing / seller side</option><option value="buyer">Buyer side</option></select></div>
+<div class="field"><label for="f-agent-split">Agent keeps after broker split</label><div class="input-wrap"><input type="number" id="f-agent-split" value="70" step="any" min="0" inputmode="decimal"><span class="unit">%</span></div></div>
+<div class="field"><label for="f-fees">Broker fees / cap / desk fees</label><div class="input-wrap"><input type="number" id="f-fees" value="500" step="any" min="0" inputmode="decimal"></div><div class="hint">Subtracted from the agent's share.</div></div>
+</div>
+<div class="results"><h3>Your results</h3><div class="result-grid">
+<div class="result main"><div class="label">Total commission</div><div class="value" id="r-total">—</div></div><div class="result main"><div class="label">Agent net after split</div><div class="value" id="r-agent-net">—</div></div><div class="result"><div class="label">Seller net after commission</div><div class="value" id="r-seller-net">—</div></div>
+<div class="result"><div class="label">Listing side</div><div class="value" id="r-seller-side">—</div></div><div class="result"><div class="label">Buyer side</div><div class="value" id="r-buyer-side">—</div></div><div class="result"><div class="label">Broker share + fees</div><div class="value" id="r-broker">—</div></div>
+</div><p class="verdict" id="verdict"></p>
+<p class="note">Commission is negotiable in most markets and the split between sides varies. Enter the figures from your own agreement.</p></div>
+</form>
+
+<section><h2>How real estate commission is split</h2>
+<div class="formula">Total commission = Sale price × Commission % &nbsp;·&nbsp; Agent net = Side share × Agent split % − Fees</div>
+<p>The total commission is usually shared between the listing side and the buyer side. Each side then splits with its broker — for example 70% to the agent and 30% to the broker — and fees or a cap may come out of the agent's share. That final figure is the agent's real take-home from the deal, before income tax.</p>
+<h3>Worked example</h3>
+<p>A 500,000 sale at 5% commission is 25,000 total. Split evenly, each side gets 12,500. An agent on a 70% split keeps 8,750, minus 500 in fees = <strong>8,250 net</strong>. The seller keeps 475,000 after commission, before loan payoff and other selling costs.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How much commission do real estate agents charge?</summary><p>It varies by country, city and property, and it is usually negotiable. Enter the rate from your agreement — this calculator does not assume any country's standard rate.</p></details>
+<details><summary>Who pays the commission, buyer or seller?</summary><p>Traditionally the seller paid both sides in many markets, but rules and customs differ and have changed in some countries. The split fields here let you model any arrangement.</p></details>
+<details><summary>What is a broker split?</summary><p>It is how commission is divided between an agent and their broker or agency, such as 70/30. Some brokers also charge desk fees or a yearly cap, which you can enter in the fees field.</p></details>
+<details><summary>How much does the seller keep after commission?</summary><p>Sale price minus total commission, shown above as seller net. Loan payoff, taxes and other closing costs come out after that.</p></details></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much commission do real estate agents charge?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by country, city and property, and it is usually negotiable. Enter the rate from your agreement \u2014 this calculator does not assume any country's standard rate."}}, {"@type": "Question", "name": "Who pays the commission, buyer or seller?", "acceptedAnswer": {"@type": "Answer", "text": "Traditionally the seller paid both sides in many markets, but rules and customs differ and have changed in some countries. The split fields here let you model any arrangement."}}, {"@type": "Question", "name": "What is a broker split?", "acceptedAnswer": {"@type": "Answer", "text": "It is how commission is divided between an agent and their broker or agency, such as 70/30. Some brokers also charge desk fees or a yearly cap, which you can enter in the fees field."}}, {"@type": "Question", "name": "How much does the seller keep after commission?", "acceptedAnswer": {"@type": "Answer", "text": "Sale price minus total commission, shown above as seller net. Loan payoff, taxes and other closing costs come out after that."}}]}</script>
+<section><h2>Related calculators</h2><div class="related"><div class="card"><div class="icon" aria-hidden="true">🧾</div><h3><a href="/property-tax-calculator/">Property Tax Calculator</a></h3><p>Annual property tax and capital gains tax on a sale, with editable rates for any country.</p><a class="go" href="/property-tax-calculator/">Use calculator →</a></div><div class="card"><div class="icon" aria-hidden="true">🏠</div><h3><a href="/mortgage-calculator/">Mortgage Calculator</a></h3><p>Your monthly home loan payment, with optional tax, insurance and biweekly payment options.</p><a class="go" href="/mortgage-calculator/">Use calculator →</a></div></div><p>Read next: <a href="/blog/how-much-commission-do-real-estate-agents-charge/">How much commission do real estate agents charge?</a></p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><h3>Calc for Homes</h3><p>Free Real Estate Calculators for Buyers, Investors & Agents. Simple, free calculators with instant results — no sign-up, no personal data, works in any currency.</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/cap-rate-calculator/">Cap Rate & Rental Yield Calculator</a></li>
+<li><a href="/rental-property-calculator/">Rental Property Calculator</a></li>
+<li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+<li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li>
+<li><a href="/refinance-break-even-calculator/">Refinance Break-Even Calculator</a></li>
+<li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+<li><a href="/real-estate-commission-calculator/">Real Estate Commission Calculator</a></li></ul></div>
+<div><h3>Guides</h3><ul><li><a href="/blog/">All guides</a></li>
+<li><a href="/blog/what-is-a-good-cap-rate/">What is a good cap rate?</a></li>
+<li><a href="/blog/rent-vs-buy-the-5-year-rule-explained/">Rent vs buy: the 5-year rule</a></li>
+<li><a href="/blog/refinance-break-even-explained/">Refinance break-even explained</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+</div>
+<div class="legal">© 2026 Calc for Homes. Calculators give estimates for education only and are not financial, tax or legal advice. Rates, taxes and rules vary by country and city — always check your local figures.</div>
+</div></footer>
+<script src="/assets/js/calculators.js" defer></script>
+</body>
+</html>
